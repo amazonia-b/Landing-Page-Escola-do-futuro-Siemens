@@ -22,7 +22,6 @@ export const NAV_M2 = [
 ];
 
 export const GENERAL_LP = "https://escolas-do-futuro-amazonia-b.vercel.app/";
-export const GUARDIOES_LP = "https://guardioes-amazonia-b.vercel.app/";
 
 /** Coloque o arquivo em /public/brand e informe o caminho, ex.: "/brand/siemens.svg". */
 export const SIEMENS_LOGO: string | null = "/brand/siemens.svg";
@@ -32,13 +31,13 @@ export const VOLUNTEER_NAME: string | null = null;
 
 /* ---------------- Enxoval ---------------- */
 export type KitArt = "camisa" | "backdrop" | "telas" | "instagram" | "outras";
-export interface KitPiece { id: KitArt; title: string; text: string; /** arte pronta em /public, ex.: "/media/enxoval/camisa.webp" */ image: string | null }
+export interface KitPiece { id: KitArt; title: string; text: string; /** artes prontas em /public, ex.: ["/media/enxoval/camisa.webp"]; a primeira é a capa do card */ images: string[] }
 export const KIT: KitPiece[] = [
-  { id: "camisa", title: "Camisa", text: "Vestida pelas equipes e voluntários nas escolas.", image: null },
-  { id: "backdrop", title: "Backdrops", text: "O fundo das fotos e da mesa de lançamento.", image: null },
-  { id: "telas", title: "Telas do biodigestor", text: "Cercam o espaço e explicam o ciclo do resíduo.", image: null },
-  { id: "instagram", title: "Espaço instagramável", text: "Um cenário para estudantes registrarem o momento.", image: null },
-  { id: "outras", title: "Demais peças", text: "Entram aqui conforme ficarem prontas.", image: null },
+  { id: "camisa", title: "Camisa", text: "Vestida pelas equipes e voluntários nas escolas.", images: ["/media/enxoval/camisa.webp"] },
+  { id: "backdrop", title: "Backdrops", text: "O fundo das fotos e da mesa de lançamento.", images: ["/media/enxoval/backdrop.webp"] },
+  { id: "telas", title: "Telas do biodigestor", text: "Cercam o espaço e explicam o ciclo do resíduo.", images: ["/media/telas/tela-1.webp", "/media/telas/tela-2.webp", "/media/telas/tela-3.webp"] },
+  { id: "instagram", title: "Espaço instagramável", text: "Um cenário para estudantes registrarem o momento.", images: ["/media/enxoval/instagram.webp"] },
+  { id: "outras", title: "Demais peças", text: "Entram aqui conforme ficarem prontas.", images: ["/media/enxoval/outras.webp"] },
 ];
 
 /* ---------------- O que já fizemos (números do briefing da LP geral) ---------------- */
@@ -107,3 +106,8 @@ export const SCHOOLS: School[] = [];
 /** Fotos/vídeos aprovados e com autorização de imagem conferida. */
 export const MOMENTS: { src: string; alt: string; schoolId: string; quote?: string; video?: string }[] = [];
 export const UPDATED_AT: string | null = null; // data da última conferência manual, "AAAA-MM-DD"
+
+/* ---------------- Redes sociais (entram no rodapé) ---------------- */
+export const SOCIAL = [
+  { label: "Instagram", href: "https://www.instagram.com/amazoniab7/" },
+];

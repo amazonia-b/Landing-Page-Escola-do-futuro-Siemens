@@ -12,11 +12,13 @@ const ABOUT = [
   "O que o estudante aprende na escola chega à família.",
 ];
 const SECONDS = 4.5;
+/** vídeo de cada parada, na ordem de FOOD_PATH (arquivos em /public/media/video) */
+const CLIPS = ["produtor", "barco", "feira", "cozinha", "casa"];
 
-/** Do produtor até a casa: vídeo real do rio ao fundo e as paradas avançando sozinhas ou ao toque. */
+/** Do produtor até a casa: um vídeo real ao fundo de cada parada e as paradas avançando sozinhas ou ao toque. */
 export function FoodPath() {
   const ref = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
+  const videos = useRef<Record<string, HTMLVideoElement | null>>({});
   const reduce = useSoftReducedMotion();
   const inView = useInView(ref, { amount: 0.4 });
   const [stop, setStop] = useState(0);
@@ -24,11 +26,14 @@ export function FoodPath() {
   const running = inView && !paused && !reduce;
 
   useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    if (inView && !paused && !reduce) v.play().catch(() => {});
-    else v.pause();
-  }, [inView, paused, reduce]);
+    for (const file of CLIPS) {
+      const v = videos.current[file];
+      if (!v) continue;
+      // tocar numa parada pausa o avanço automático, mas o vídeo dela continua
+      if (file === CLIPS[stop] && inView && !reduce) v.play().catch(() => {});
+      else v.pause();
+    }
+  }, [stop, inView, reduce]);
   useEffect(() => {
     if (!running) return;
     const t = setTimeout(() => setStop((s) => (s + 1) % FOOD_PATH.length), SECONDS * 1000);
@@ -37,7 +42,10 @@ export function FoodPath() {
 
   return (
     <div ref={ref} className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden bg-forest text-white">
-      <video ref={video} className="absolute inset-0 -z-10 h-full w-full object-cover" src="/media/video/rio.mp4" poster="/media/video/rio.jpg" muted loop playsInline preload="none" aria-hidden="true" />
+      {CLIPS.map((file) => (
+        <video key={file} ref={(v) => { videos.current[file] = v; }} className={`absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-700 ${file === CLIPS[stop] ? "opacity-100" : "opacity-0"}`}
+          src={`/media/video/${file}.mp4`} poster={`/media/video/${file}.jpg`} muted loop playsInline preload="none" aria-hidden="true" />
+      ))}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(4,20,12,0.95)_0%,rgba(4,20,12,0.5)_55%,rgba(4,20,12,0.2)_100%)]" />
 
       <div className="mx-auto w-full max-w-6xl px-5 pb-10 pt-20 sm:px-8 sm:pb-14">

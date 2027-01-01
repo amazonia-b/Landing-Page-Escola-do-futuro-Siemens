@@ -104,7 +104,10 @@ Feito com Next.js 16, React 19, Tailwind 4, Framer Motion e Supabase.
 ## Origem da mídia
 
 - `public/media/fotos`: acervo 2026 da página geral do Escolas do Futuro.
-- `public/media/video/abertura*.mp4` e `rio.mp4`: trechos sem áudio do filme institucional.
+- `public/media/video/abertura*.mp4`: trechos sem áudio do filme institucional.
+- `public/media/video/{produtor,barco,feira,cozinha,casa}.mp4`: caminho do alimento, recortes do acervo (filme institucional, compostagem e ação do Guardiões).
+- `public/media/enxoval/`: fotos geradas por IA no Canva, com os logos aplicados; são simulações.
+- `public/media/telas/`: artes das telas do biodigestor adaptadas para a Siemens.
 - `public/media/video/espaco.mp4`: aparenta ter sido gerado por IA e aparece como ilustração. **Substituir por gravação real.**
 - `public/media/biodigestor`: arte do biodigestor interativo da página geral.
 - `public/brand/siemens.svg`: versão provisória do Wikimedia Commons. **Substituir pelo arquivo oficial.**
